@@ -1,0 +1,35 @@
+/* ---- spaced flashcards (Leitner) + settings/backup ---- */
+const FCI=[0,1,3,7,14],DAY=864e5,fcs=()=>ST.fc||(ST.fc={});
+function fcPool(){const out=[];for(let w=0;w<24;w++){if(!unlocked(w))break;if(!weekDone(w))continue;for(let i=0;i<10;i++)out.push("v-"+w+"-"+i);for(let i=0;i<6;i++)out.push("p-"+w+"-"+i)}return out}
+function fcDue(){const now=Date.now(),f=fcs();return fcPool().filter(k=>!f[k]||f[k].d<=now).sort((a,b)=>((f[a]?f[a].b:-1)-(f[b]?f[b].b:-1)))}
+function fcStart(){const d=fcDue().slice(0,10);TL.fc={q:d,i:0,rev:false,ok:0,again:[]};TL.v="fc"}
+function fcCard(k){const a=k.split("-"),w=+a[1],i=+a[2];if(a[0]==="v"){const v=VW(w,i);return{k,t:"v",en:v.en,bn:v.bn,em:v.em,ex:v.ex,bx:v.bx}}const p=W[w].p[i];return{k,t:"p",en:p[0],bn:p[1]}}
+function fcHTML(){const o=TL.fc;const n=o.q.length;
+if(!n)return`${back()}<div class="panel" style="text-align:center"><div style="font-size:48px">🎉</div><b>আজকের রিভিশন শেষ!</b><div class="note" style="margin-top:6px">${fcPool().length?"কোনো কার্ড এখন বাকি নেই। কাল আবার আসুন।":"আগে প্ল্যানের কিছু দিন শেষ করুন, তারপর এখানে শব্দ ও বাক্য রিভিশনে আসবে।"}</div></div>`;
+if(o.i>=n){return`${back()}<div class="panel" style="text-align:center"><div style="font-size:48px">✅</div><b>রিভিশন শেষ</b><div class="step" style="margin-top:10px"><span>মনে ছিল</span><b>${o.ok}/${n}</b></div><div class="note" style="margin-top:8px">যেগুলো মনে ছিল না সেগুলো কাল আবার আসবে। এভাবেই ধীরে ধীরে স্থায়ী মুখস্থ হয়।</div></div><button class="btn" data-tl="fc0" style="margin-top:12px">আরও রিভিশন (যদি থাকে)</button>`}
+const c=fcCard(o.q[o.i]);
+let h=`<div style="display:flex;justify-content:space-between;align-items:center">${back()}<span class="note">${o.i+1}/${n}</span></div><div class="meter"><i style="width:${Math.round(o.i/n*100)}%"></i></div><div class="panel" style="text-align:center;margin-top:14px;padding:26px 16px">`;
+if(c.t==="v"){h+=`<div style="font-size:60px">${c.em}</div><div class="big" style="font-size:36px;margin:8px 0">${esc(c.en)}</div>${tts?`<button class="mini" data-tl="say" data-s="${esc(c.en)}">🔊</button>`:""}`;if(o.rev)h+=`<div style="font-size:24px;margin-top:14px;color:var(--gold)">${esc(c.bn)}</div>${PRN[c.en]?`<div class="note">🗣 ${esc(PRN[c.en])}</div>`:""}<div style="margin-top:10px">${esc(c.ex)}</div><div class="note">${esc(c.bx)}</div>`}
+else{h+=`<div class="note">ইংরেজিতে কীভাবে বলবেন?</div><div class="big" style="font-size:26px;margin:12px 0">${esc(c.bn)}</div>`;if(o.rev)h+=`<div style="font-size:24px;font-weight:700;color:var(--ok)">${esc(c.en)}</div>${tts?`<button class="mini" data-tl="say" data-s="${esc(c.en)}" style="margin-top:8px">🔊</button>`:""}`}
+h+=`</div>`;
+h+=o.rev?`<div class="ctl"><button class="btn ghost" data-tl="fcn" data-k="0" style="flex:1">আবার দেখাবো 🔁</button><button class="btn" data-tl="fcn" data-k="1">জানি ✓</button></div>`:`<button class="btn" data-tl="fcr" style="margin-top:12px">উত্তর দেখি</button><div class="note" style="text-align:center;margin-top:8px">আগে মনে করার চেষ্টা করুন, তারপর দেখুন।</div>`;return h}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tl]");if(!t||V.tab!=="tools")return;const a=t.dataset.tl;
+if(a==="fc0"){fcStart();return TR()}
+if(a==="fcr"){const o=TL.fc;o.rev=true;const c=fcCard(o.q[o.i]);if(tts&&c.t==="p")speak(c.en);TR();return}
+if(a==="fcn"){const o=TL.fc,k=o.q[o.i],f=fcs(),know=t.dataset.k==="1",b=f[k]?f[k].b:0;
+ if(know){const nb=Math.min(b+1,4);f[k]={b:nb,d:Date.now()+FCI[nb]*DAY};o.ok++;addXP(2)}else{f[k]={b:0,d:Date.now()};if(!o.again.includes(k)){o.again.push(k);o.q.push(k)}}
+ o.i++;o.rev=false;save();TR();return}});
+let IPR=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();IPR=e;if(V.tab==="prog")R()});
+const STANDALONE=(()=>{try{return window.top===window}catch(e){return false}})();
+function installHTML(){if(!STANDALONE)return"";const inst=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;if(inst)return"";return`<div class="panel"><b>📲 ফোনে অ্যাপ হিসেবে ইন্সটল</b><div class="note" style="margin:6px 0">হোম স্ক্রিনে আইকন থাকবে, পুরো স্ক্রিনে খুলবে।</div>${IPR?`<button class="say" data-st="inst">📲 ইন্সটল করুন</button>`:`<div class="note">Chrome-এ উপরের তিন ডট (⋮) মেনু → <b>Install app</b> বা <b>Add to Home screen</b>। iPhone-এ Safari-র Share → Add to Home Screen।</div>`}</div>`}
+function settingsHTML(){const r=ST.rate||1,vs=tts?(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)):[];
+return installHTML()+themeHTML()+fsHTML()+`<div class="panel"><b>🔊 উচ্চারণের সেটিং</b><div class="note" style="margin:6px 0">শোনার গতি ও গলা বেছে নিন।</div><div style="display:flex;gap:8px;flex-wrap:wrap">${[[.8,"ধীর"],[1,"স্বাভাবিক"],[1.2,"দ্রুত"]].map(x=>`<button class="say" data-st="rate" data-r="${x[0]}" style="${r===x[0]?"background:var(--gold);color:var(--gold-fg)":""}">${x[1]}</button>`).join("")}<button class="say" data-st="test">▶ পরীক্ষা</button></div>${vs.length?`<select id="stv" style="margin-top:10px;width:100%;background:var(--bg2);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit"><option value="">স্বয়ংক্রিয় গলা</option>${vs.map(v=>`<option value="${esc(v.name)}" ${ST.voice===v.name?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>`:""}</div>
+<div class="panel"><b>💾 ব্যাকআপ</b><div class="note" style="margin:6px 0">অগ্রগতি শুধু এই ব্রাউজারে থাকে। ফোন বদলালে বা ডেটা মুছলে হারাবে। তাই মাঝে মাঝে কোড কপি করে নিজের কাছে (যেমন WhatsApp-এ নিজেকে) রাখুন।</div><button class="say" data-st="copy">📋 ব্যাকআপ কোড কপি</button><textarea id="bk" style="min-height:70px;margin-top:10px;font-size:14px" placeholder="রিস্টোর করতে কোড এখানে পেস্ট করুন"></textarea><button class="say" data-st="restore" style="margin-top:8px">♻️ রিস্টোর</button><div class="note" id="bkmsg" style="margin-top:6px"></div></div>`}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-st]");if(!t||V.tab!=="prog")return;const a=t.dataset.st,msg=s=>{const m=$("#bkmsg");if(m)m.textContent=s};
+if(a==="rate"){ST.rate=+t.dataset.r;save();return R()}
+if(a==="inst"){if(IPR){IPR.prompt();IPR=null}return}
+if(a==="test"){return speak("Hello! This is how I sound. Nice to meet you.")}
+if(a==="copy"){let code="";try{code=btoa(unescape(encodeURIComponent(JSON.stringify(ST))))}catch(x){}const ta=$("#bk");if(ta){ta.value=code;ta.select()}
+ try{navigator.clipboard.writeText(code).then(()=>msg("কপি হয়েছে ✓ কোডটি নিরাপদ জায়গায় রাখুন।"),()=>msg("কপি হয়নি। উপরের বক্সের কোডটি নিজে সিলেক্ট করে কপি করুন।"))}catch(x){msg("উপরের বক্সের কোডটি নিজে কপি করুন।")}return}
+if(a==="restore"){const ta=$("#bk");try{const o=JSON.parse(decodeURIComponent(escape(atob((ta.value||"").trim()))));if(!o||typeof o!=="object"||!o.done||!o.gate)throw 0;ST=Object.assign({done:{},gate:{},xp:0,streak:0,last:"",notes:{},miss:[],words:{},saved:{}},o);save();R()}catch(x){msg("কোডটি ঠিক নয়। পুরো কোড কপি করে আবার চেষ্টা করুন।")}return}});
+document.addEventListener("change",e=>{if(e.target.id==="stv"){ST.voice=e.target.value;save()}});

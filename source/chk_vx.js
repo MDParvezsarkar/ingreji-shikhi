@@ -1,0 +1,3 @@
+const fs=require('fs'),vm=require('vm');const s={};vm.createContext(s);['voc1.js','voc2.js','vocx1.js','vocx2.js'].forEach(f=>vm.runInContext(fs.readFileSync(f,'utf8').replace(/\bconst /g,'var '),s));
+const V=s.VOC,X=s.VOCX1.concat(s.VOCX2);const seen=new Set();V.forEach(w=>w.forEach(x=>seen.add(x.split('|')[0].toLowerCase())));let bad=0;
+console.log(X.length,X.map(w=>w.length).join(','));X.forEach((w,i)=>w.forEach(x=>{const a=x.split('|');if(a.length!==6||a.some(y=>!y.trim())){bad++;console.log('f',i,x)}if(!a[3].toLowerCase().includes(a[0].toLowerCase())){bad++;console.log('ex',i,a[0])}if(seen.has(a[0].toLowerCase())){bad++;console.log('dup',i,a[0])}seen.add(a[0].toLowerCase())}));console.log('bad',bad)
