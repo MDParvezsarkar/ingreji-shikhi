@@ -44,7 +44,7 @@ else if(s===2)h+=`<div style="font-size:56px">🔊</div><h2 style="margin:8px 0"
 else h+=`<div style="font-size:56px">🎯</div><h2 style="margin:8px 0">কোথা থেকে শুরু করবেন?</h2><div style="line-height:1.7">আগে কিছু জানা থাকলে ৫ মিনিটের লেভেল চেক দিন। না হলে সরাসরি প্রথম দিন থেকে শুরু করুন।</div><button class="btn" data-ob="lv" style="margin-top:14px;width:100%">📊 লেভেল চেক দিই</button><button class="btn ghost" data-ob="go" style="margin-top:10px;width:100%">▶️ সরাসরি শুরু করি</button>`;
 h+=`<div style="margin-top:16px">${dots}</div>`;if(s<3)h+=`<div class="ctl" style="margin-top:14px;justify-content:center">${s?`<button class="btn ghost" data-ob="prev">← আগে</button>`:""}<button class="btn" data-ob="next">পরের ধাপ →</button></div><button class="note" data-ob="skip" style="background:none;border:0;margin-top:10px;text-decoration:underline;color:inherit">এড়িয়ে যাই</button>`;return h+`</div>`}
 const _R5=R;
-R=function(){_R5();if(obNeeded()&&V.tab==="today"&&!V.sess){const m=$("#main");if(m)m.innerHTML=obHTML()}};
+R=function(){_R5();if(V.sess&&V.tab==="today"&&V.sess.c&&V.sess.c[V.sess.i]){const k=V.sess.w+":"+V.sess.i+":"+V.sess.c.length;if(window.__apk!==k){try{autoPlay()}catch(e){}}}if(obNeeded()&&V.tab==="today"&&!V.sess){const m=$("#main");if(m)m.innerHTML=obHTML()}};
 document.addEventListener("click",e=>{const t=e.target.closest("[data-ob]");if(!t)return;const a=t.dataset.ob;
 if(a==="next"){OB.s=Math.min(3,OB.s+1);R()}else if(a==="prev"){OB.s=Math.max(0,OB.s-1);R()}
 else if(a==="snd"){try{speak("Hello! Welcome to Ingreji Shikhi. Let's learn English together.")}catch(x){}}
