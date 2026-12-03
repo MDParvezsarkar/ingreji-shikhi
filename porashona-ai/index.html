@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1224">
+  <title>পড়াশোনা AI — বাংলায় জীবন্ত শিক্ষা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="পড়াশোনা AI হোম">
+      <span class="brand-mark">P<span>AI</span></span>
+      <span>পড়াশোনা AI</span>
+    </a>
+    <nav class="top-nav" aria-label="প্রধান নেভিগেশন">
+      <a href="#classes">ক্লাস</a>
+      <a href="#features">পাঠের ধরন</a>
+      <a href="#daily">আজকের পাঠ</a>
+    </nav>
+    <button class="header-action" id="openTutor" type="button">
+      <span class="status-dot"></span> AI সহকারী
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">প্রথম থেকে দশম · সম্পূর্ণ বাংলায়</span>
+        <h1>প্রতিটি পাঠ, <span>নিজের মতো</span> শেখা হোক।</h1>
+        <p>AI-সহায়তায় পাঠ্যবই বুঝুন, ব্যাখ্যা শুনুন, অনুশীলন করুন এবং আপনার অগ্রগতি ট্র্যাক করুন।</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#classes">বইয়ের তাক খুলুন <span>→</span></a>
+          <button class="button secondary" id="randomLesson" type="button">আজকের মজার পাঠ</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>১০</strong><span>শ্রেণি</span></div>
+          <div><strong id="bookCount">৭০+</strong><span>বই ও পাঠ</span></div>
+          <div><strong id="lessonCount">২৪০+</strong><span>অনুশীলন</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="AI শিক্ষার নমুনা">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="visual-card">
+          <div class="visual-top">
+            <span>আজকের সেশন</span>
+            <span class="live-badge"><i></i>লাইভ</span>
+          </div>
+          <div class="subject-badge">গণিত · ৬ষ্ঠ</div>
+          <div class="lesson-preview">
+            <span class="formula">x + ৩ = ১০</span>
+            <span class="formula-answer">x = ৭</span>
+          </div>
+          <div class="progress-line"><span></span></div>
+          <div class="visual-footer">
+            <div class="avatar">AI</div>
+            <div><strong>শিখুন ও বুঝুন</strong><small>সহজ ভাষায় ব্যাখ্যা</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning-strip" id="features">
+      <div class="section-heading">
+        <div><span class="kicker">শেখার পদ্ধতি</span><h2>এক অধ্যায়, একসাথে অনেক উপায়ে</h2></div>
+        <p>সবচেয়ে সহজভাবে বিষয়টি বুঝে নেওয়ার জন্য পাঠ সাজানো আছে।</p>
+      </div>
+      <div class="feature-grid">
+        <article><span class="feature-icon coral">▶</span><h3>ভিডিও ব্যাখ্যা</h3><p>সংক্ষিপ্ত ভিডিওতে ধাপে ধাপে বিষয় বুঝুন।</p></article>
+        <article><span class="feature-icon blue">◫</span><h3>ইন্টারেক্টিভ মডেল</h3><p>চিত্র, গ্রাফ ও জ্ঞানমূলক মডেল ঘুরিয়ে দেখুন।</p></article>
+        <article><span class="feature-icon yellow">✓</span><h3>কুইজ ও মূল্যায়ন</h3><p>তৎক্ষণাৎ উত্তর ও ব্যক্তিগত উন্নতির টিপস পান।</p></article>
+        <article><span class="feature-icon green">✦</span><h3>AI সহায়তা</h3><p>যেকোনো প্রশ্ন জিজ্ঞেস করে সহজ ব্যাখ্যা নিন।</p></article>
+      </div>
+    </section>
+
+    <section class="class-section" id="classes">
+      <div class="section-heading">
+        <div><span class="kicker">আপনার শ্রেণি বাছুন</span><h2>বইয়ের তাক</h2></div>
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="lessonSearch" type="search" placeholder="বই বা অধ্যায় খুঁজুন" aria-label="বই বা অধ্যায় খুঁজুন">
+        </div>
+      </div>
+      <div class="class-tabs" id="classTabs" role="tablist" aria-label="শ্রেণি"></div>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+
+    <section class="daily-section" id="daily">
+      <div class="daily-card">
+        <div class="daily-copy">
+          <span class="kicker">আজকের বাছাই</span>
+          <h2 id="dailyTitle">পদার্থের অবস্থার রহস্য</h2>
+          <p id="dailyText">কঠিন, তরল ও বায়বীয় পদার্থকে মডেলের মাধ্যমে চিনে নেও।</p>
+          <button class="button primary" id="startDaily" type="button">পাঠ শুরু করুন <span>→</span></button>
+        </div>
+        <div class="atom-animation" aria-hidden="true">
+          <div class="nucleus">AI</div>
+          <i class="electron e1"></i><i class="electron e2"></i><i class="electron e3"></i>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="tutor-panel" id="tutorPanel" aria-hidden="true">
+    <div class="tutor-head">
+      <div><span class="ai-avatar">AI</span><div><strong>পড়াশোনা সহকারী</strong><small><i></i> অনলাইনে আছে</small></div></div>
+      <button id="closeTutor" type="button" aria-label="বন্ধ করুন">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">স্বাগতম! তোমার ক্লাস, অধ্যায় বা কোনো বিষয় লিখে আমাকে প্রশ্ন করো।</div>
+    </div>
+    <div class="quick-prompts">
+      <button type="button">মোটিভেশন টিপস</button>
+      <button type="button">আজকের কুইজ</button>
+      <button type="button">পাঠ বুঝিয়ে দাও</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="এখানে প্রশ্ন লিখুন..." autocomplete="off">
+      <button type="submit" aria-label="পাঠান">➤</button>
+    </form>
+  </aside>
+  <div class="tutor-backdrop" id="tutorBackdrop"></div>
+
+  <div class="lesson-modal" id="lessonModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" type="button" aria-label="বন্ধ করুন">×</button>
+      <span class="kicker" id="modalKicker">ইন্টারেক্টিভ পাঠ</span>
+      <h2 id="modalTitle">পাঠের শিরোনাম</h2>
+      <p id="modalText"></p>
+      <div class="quiz-box" id="quizBox">
+        <strong id="quizQuestion"></strong>
+        <div id="quizAnswers"></div>
+        <p id="quizResult"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a class="brand" href="#"><span class="brand-mark">P<span>AI</span></span><span>পড়াশোনা AI</span></a>
+    <p>বাংলাদেশের শিক্ষার্থীদের জন্য তৈরি একটি শেখার প্ল্যাটফর্ম।</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
